@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Post-Quantum Encryption (LWE) Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Post-Quantum Encryption (Lattice-Based LWE)</h1>
+        <p class="sub">Toy Regev scheme - for learning only</p>
+
+        <div class="box info">
+            <b>How to use this page:</b>
+            (1) Encrypt a message, (2) Decrypt it, (3) see how noise breaks decryption,
+            (4) compare size and speed with RSA-2048.
+            Noise is small random error added to the public key. Small noise = correct
+            decryption. Too much noise = wrong bits.
+        </div>
+
+        <div class="box">
+            <h2>1. Encrypt</h2>
+            <label>Message</label>
+            <textarea id="message" rows="3" placeholder="Type a message..."></textarea>
+
+            <label>Noise bound (try 1, then 300)</label>
+            <input type="number" id="noise" value="1" min="1" max="1000">
+
+            <button onclick="encryptMessage()">Encrypt</button>
+
+            <h3>Steps</h3>
+            <pre id="steps">Nothing yet...</pre>
+        </div>
+
+        <div class="box">
+            <h2>2. Decrypt</h2>
+            <label>Ciphertext (you can even edit it)</label>
+            <textarea id="cipher" rows="6" placeholder="Ciphertext will appear here after encryption"></textarea>
+
+            <button onclick="decryptMessage()">Decrypt</button>
+
+            <h3>Result</h3>
+            <pre id="result">Nothing yet...</pre>
+
+            <h3>First 8 bits in detail</h3>
+            <p class="note">Leftover d near 0 means bit 0. Leftover d near 1664 means bit 1.
+                With big noise, d drifts away and the decoded bit becomes wrong.</p>
+            <div id="perbit"></div>
+        </div>
+
+        <div class="box">
+            <h2>3. Noise vs errors (graph)</h2>
+            <p class="note">Tries 9 noise sizes, 300 random bits each. Takes a few seconds.</p>
+            <button onclick="showNoiseGraph()">Run noise experiment</button>
+            <span id="graph-status"></span>
+            <img id="graph-img" alt="">
+            <div id="graph-table"></div>
+        </div>
+
+        <div class="box">
+            <h2>4. Comparison with RSA-2048</h2>
+            <p class="note">Measured live on this laptop. RSA here is only for comparison.</p>
+            <button onclick="showComparison()">Run comparison</button>
+            <span id="compare-status"></span>
+            <div id="compare-table"></div>
+            <p id="compare-note" class="note"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
